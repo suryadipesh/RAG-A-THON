@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CareerPilot — Your career, on autopilot</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="app">
+    <aside id="sidebar" aria-label="Main navigation">
+      <div class="brand">
+        <div class="logo"><i data-i="compass"></i></div>
+        <div>Career<b>Pilot</b></div>
+      </div>
+      <div class="navlabel">Workspace</div>
+      <nav class="nav">
+        <button class="active" data-page="overview"><i data-i="home"></i><span>Overview</span></button>
+        <button data-page="profile"><i data-i="user"></i><span>My Profile</span></button>
+        <button data-page="savedProfile"><i data-i="user"></i><span>Saved Profile</span></button>
+        <button data-page="opportunities"><i data-i="search"></i><span>Opportunities</span><em class="badge"
+            id="savedBadge" style="display:none;font-style:normal"></em></button>
+        <button data-page="roadmap"><i data-i="trend"></i><span>Skill Roadmap</span></button>
+        <button data-page="interview"><i data-i="mic"></i><span>Mock Interview</span></button>
+        <button data-page="applications"><i data-i="clip"></i><span>Applications</span></button>
+      </nav>
+      <div class="side-user">
+        <div class="avatar" id="sideAvatar">U</div>
+        <div>
+          <div class="nm" id="sideName">Your profile</div>
+          <div class="rl" id="sideRole">Software Development</div>
+        </div>
+      </div>
+    </aside>
+    <div class="scrim" onclick="toggleNav(false)"></div>
+    <main>
+      <header class="topbar">
+        <button class="icon-btn" id="menuBtn" aria-label="Open menu" onclick="toggleNav()"><i
+            data-i="menu"></i></button>
+        <div class="t">
+          <h1 id="pageTitle">Welcome back!</h1>
+          <div class="sub" id="pageSub">Your career progress at a glance.</div>
+        </div>
+        <span class="date" id="today"></span>
+        <button class="icon-btn" id="themeBtn" aria-label="Toggle light and dark mode" onclick="toggleTheme()"><i
+            data-i="moon"></i></button>
+        <button class="avatar" id="avatar" aria-label="Open saved profile" onclick="navigate('savedProfile')">U</button>
+      </header>
+
+      <section class="page active" id="overview">
+        <div class="card banner">
+          <div>
+            <h2>Your next opportunity starts here.</h2>
+            <p>Build your profile, discover relevant jobs, improve your skills and prepare for your next interview.</p>
+            <button class="btn" onclick="navigate('opportunities')">Explore Opportunities →</button>
+          </div>
+          <div class="art"><i data-i="compass"></i></div>
+        </div>
+        <div class="grid stats">
+          <div class="card stat">
+            <div class="top"><span class="si"><i data-i="user"></i></span>Profile Completion</div>
+            <div class="num" id="profileStat">0%</div>
+            <div class="ft">Fields completed in your profile</div>
+          </div>
+          <div class="card stat">
+            <div class="top"><span class="si"><i data-i="search"></i></span>Jobs Matched</div>
+            <div class="num" id="jobsStat">0</div>
+            <div class="ft">Roles where you meet 50%+ of skills</div>
+          </div>
+          <div class="card stat">
+            <div class="top"><span class="si"><i data-i="target"></i></span>Skills to Build</div>
+            <div class="num" id="gapsStat">0</div>
+            <div class="ft">Roadmap topics not yet completed</div>
+          </div>
+          <div class="card stat">
+            <div class="top"><span class="si"><i data-i="send"></i></span>Applications Sent</div>
+            <div class="num" id="appsStat">0</div>
+            <div class="ft">Tracked roles marked Applied or later</div>
+          </div>
+        </div>
+        <div class="grid two">
+          <div class="card">
+            <div class="sec-head">
+              <div>
+                <h3>Recommended for you</h3>
+                <div class="sub">Best matches for your current skills</div>
+              </div><button class="link" onclick="navigate('opportunities')">View All Opportunities →</button>
+            </div>
+            <div id="homeJobs"></div>
+          </div>
+          <div class="grid" style="align-content:start">
+            <div class="card">
+              <div class="sec-head">
+                <div>
+                  <h3>Your next milestones</h3>
+                  <div class="sub" id="homeRoadSub"></div>
+                </div>
+              </div>
+              <div id="homeRoadmap"></div>
+              <button class="btn secondary small" style="margin-top:16px" onclick="navigate('roadmap')">Open full
+                roadmap →</button>
+            </div>
+            <div class="card">
+              <div class="sec-head" style="margin-bottom:12px">
+                <h3>Career progress</h3>
+              </div>
+              <div id="analytics"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" id="profile">
+        <div class="grid two wide">
+          <div class="card">
+            <div class="sec-head">
+              <div>
+                <h3>Candidate profile</h3>
+                <div class="sub">Help CareerPilot understand your strengths.</div>
+              </div><span class="pill grey">Private workspace</span>
+            </div>
+            <div class="form-grid">
+              <div class="field"><label for="name">Full name</label><input id="name" placeholder="e.g. Aditi Sharma" />
+              </div>
+              <div class="field"><label for="email">Email</label><input id="email" type="email"
+                  placeholder="you@example.com" /></div>
+              <div class="field"><label for="education">Education / course</label><input id="education"
+                  placeholder="e.g. B.Tech Computer Science" /></div>
+              <div class="field"><label for="grad">Graduation year</label><input id="grad" placeholder="e.g. 2027" />
+              </div>
+              <div class="field"><label for="interest">Career interest</label><select id="interest">
+                  <option>Software Development</option>
+                  <option>Web Development</option>
+                  <option>Data Science</option>
+                  <option>AI / Machine Learning</option>
+                  <option>Cybersecurity</option>
+                  <option>Product / UI UX</option>
+                </select></div>
+              <div class="field"><label for="level">Experience level</label><select id="level">
+                  <option>Student / Fresher</option>
+                  <option>Beginner</option>
+                  <option>Intermediate</option>
+                </select></div>
+              <div class="field full"><label for="projects">Projects &amp; experience (one per line)</label><textarea
+                  id="projects"
+                  placeholder="Portfolio website — HTML, CSS, JavaScript&#10;Student management system — Java, MySQL"></textarea>
+              </div>
+              <div class="field full"><label for="resume">Resume (PDF, DOCX or TXT)</label>
+                <div class="resume-box"><i data-i="file"></i>
+                  <div style="flex:1;min-width:0"><input type="file" id="resume" accept=".pdf,.doc,.docx,.txt" />
+                    <div class="muted sm" id="resumeStatus" style="margin-top:6px">Upload a resume to attach it to your
+                      local profile.</div>
+                  </div>
+                </div>
+              </div>
+              <div class="field full"><label for="skillInput">Technical skills</label>
+                <div class="skill-input"><input id="skillInput" placeholder="Type a skill, e.g. Java"
+                    onkeydown="if(event.key==='Enter')addSkill()" /><button class="btn" onclick="addSkill()">Add
+                    skill</button></div>
+                <div class="chips" id="skillList"></div>
+              </div>
+            </div>
+            <div class="foot"><button class="btn" onclick="saveProfile()">Save my profile</button></div>
+          </div>
+          <div class="grid" style="align-content:start">
+            <div class="card">
+              <h3 style="font-size:16px;margin-bottom:12px">Profile completion</h3>
+              <div class="big" id="pcPct">0%</div>
+              <div class="bar" style="margin-top:10px"><i id="pcBar" style="width:0"></i></div>
+              <ul class="checklist" id="pcList"></ul>
+            </div>
+            <div class="card">
+              <h3 style="font-size:16px;margin-bottom:12px">Resume strength</h3>
+              <div style="display:flex;justify-content:space-between;align-items:baseline">
+                <div class="big" id="rsPct">0</div><span class="pill" id="rsLabel">Weak</span>
+              </div>
+              <div class="bar amber" style="margin-top:10px"><i id="rsBar" style="width:0"></i></div>
+              <p class="sm muted" id="rsTip" style="margin-top:12px"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" id="savedProfile">
+        <div class="card">
+          <div class="sec-head">
+            <div>
+              <h3>Saved Profile</h3>
+              <div class="sub">Your saved career information in one place.</div>
+            </div><button class="btn" onclick="editSavedProfile()">Edit Profile</button>
+          </div>
+          <div id="savedProfileContent"></div>
+        </div>
+      </section>
+      <section class="page" id="opportunities">
+        <div class="card">
+          <div class="sec-head">
+            <div>
+              <h3>Opportunity discovery</h3>
+              <div class="sub">Explore sample roles and see how your skills compare.</div>
+            </div><span class="pill" id="jobCount"></span>
+          </div>
+          <div class="filters">
+            <div class="field sw"><i data-i="search"></i><input id="jobSearch" aria-label="Search roles"
+                placeholder="Search title, company or skill..." oninput="renderJobs()" /></div>
+            <select class="sel" id="jobType" aria-label="Role type" onchange="renderJobs()">
+              <option>All opportunities</option>
+              <option>Internship</option>
+              <option>Full-time</option>
+            </select>
+            <select class="sel" id="jobLoc" aria-label="Location" onchange="renderJobs()"></select>
+            <select class="sel" id="jobSkill" aria-label="Skill" onchange="renderJobs()"></select>
+          </div>
+          <div style="margin-bottom:16px">
+            <div class="seg"><button class="on" id="tabAll" onclick="setSavedOnly(false)">All roles</button><button
+                id="tabSaved" onclick="setSavedOnly(true)">Saved</button></div>
+          </div>
+          <div id="jobList"></div>
+          <p class="note">Demo dataset for the hackathon prototype. Replace with a verified jobs API or company career
+            feeds before real-world use. Match scores are calculated from the skills in your profile.</p>
+        </div>
+      </section>
+
+      <section class="page" id="roadmap">
+        <div class="grid two">
+          <div class="card">
+            <div class="sec-head">
+              <div>
+                <h3>Your personalized skill roadmap</h3>
+                <div class="sub">Priorities based on your career interest and target roles.</div>
+              </div><span class="pill" id="roadPill"></span>
+            </div>
+            <div class="card road-form" style="background:var(--bg);box-shadow:none;margin-bottom:16px">
+              <div class="sec-head">
+                <div>
+                  <h3>Generate a personalized roadmap</h3>
+                  <div class="sub">Enter your goals to request an AI-generated plan.</div>
+                </div>
+              </div>
+              <div class="form-grid">
+                <div class="field"><label for="roadGoal">Career goal</label><input id="roadGoal"
+                    placeholder="e.g. Java Backend Developer"></div>
+                <div class="field"><label for="roadExperience">Experience level</label><select id="roadExperience">
+                    <option>Beginner</option>
+                    <option>Intermediate</option>
+                    <option>Advanced</option>
+                  </select></div>
+                <div class="field"><label for="roadTime">Daily learning time</label><select id="roadTime">
+                    <option>30 minutes</option>
+                    <option>1 hour</option>
+                    <option>2 hours</option>
+                    <option>3+ hours</option>
+                  </select></div>
+                <div class="field"><label for="roadDuration">Target duration</label><select id="roadDuration">
+                    <option>3 months</option>
+                    <option>6 months</option>
+                    <option>1 year</option>
+                  </select></div>
+                <div class="field full"><label for="roadCurrent">Current skills</label><textarea id="roadCurrent"
+                    placeholder="Java, HTML, CSS..."></textarea></div>
+                <div class="field full"><label for="roadImprove">Areas to improve</label><textarea id="roadImprove"
+                    placeholder="DSA, projects, databases..."></textarea></div>
+              </div>
+              <div class="foot" style="justify-content:flex-start"><button class="btn"
+                  onclick="generateRoadmap()">Generate with AI</button><span class="muted sm" id="roadGenStatus">Secure
+                  AI backend setup required.</span></div>
+            </div>
+            <div class="bar" style="margin-bottom:24px"><i id="roadBar" style="width:0"></i></div>
+            <div class="roadmap-charts">
+                <div class="roadmap-chart-card">
+                    <h4>Roadmap progress</h4>
+                    <div class="chart-box">
+                    <canvas id="roadmapProgressChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="roadmap-chart-card" id="roadmapHoursCard">
+                    <h4>Estimated hours by phase</h4>
+                    <div class="chart-box">
+                    <canvas id="roadmapHoursChart"></canvas>
+                    </div>
+                </div>
+            </div>
+            <div class="tl" id="roadmapList"></div>
+          </div>
+          <div class="grid" style="align-content:start">
+            <div class="card">
+              <h3 style="font-size:16px">Skill gap snapshot</h3>
+              <p class="muted sm" style="margin:4px 0 16px">Roadmap topics compared with the skills you added.</p>
+              <div id="gapSnapshot"></div>
+              <div class="tip"><b>Tip:</b> Build one small project for each new skill. Evidence of practice makes your
+                profile stronger.</div>
+            </div>
+            <div class="card">
+              <h3 style="font-size:16px;margin-bottom:6px">Learning resources</h3>
+              <p class="muted sm" id="resSub"></p>
+              <div class="res" id="resList"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" id="interview">
+        <div class="grid two wide">
+          <div class="card">
+            <div class="sec-head">
+              <div>
+                <h3>Mock interview</h3>
+                <div class="sub">Practise one question at a time and get instant coaching feedback.</div>
+              </div>
+              <div class="seg" id="typeSeg"><button data-t="behavioral" class="on"
+                  onclick="setType('behavioral')">Behavioral</button><button data-t="technical"
+                  onclick="setType('technical')">Technical</button></div>
+            </div>
+            <select id="interviewType" hidden>
+              <option value="behavioral">Behavioral</option>
+              <option value="technical">Technical</option>
+            </select>
+            <div class="q-card">
+              <div class="form-grid" style="margin-bottom:16px">
+                <div class="field"><label for="questionCategory">Topic</label><select id="questionCategory"
+                    onchange="applyQuestionFilters()">
+                    <option value="all">All topics</option>
+                  </select></div>
+                <div class="field"><label for="questionDifficulty">Difficulty</label><select id="questionDifficulty"
+                    onchange="applyQuestionFilters()">
+                    <option value="all">All levels</option>
+                    <option value="Beginner">Beginner</option>
+                    <option value="Intermediate">Intermediate</option>
+                    <option value="Advanced">Advanced</option>
+                  </select></div>
+              </div>
+              <span class="pill grey" id="qNum">Question 1</span>
+              <div class="question" id="question"></div>
+              <p class="muted sm" style="margin-bottom:14px">Structure your answer with a clear example and a result.
+              </p>
+              <div class="field"><label for="answer">Your answer</label><textarea id="answer"
+                  placeholder="Write your answer here..."></textarea></div>
+              <div class="foot" style="justify-content:flex-start"><button class="btn"
+                  onclick="evaluateAnswer()">Evaluate my answer</button><button class="btn secondary"
+                  onclick="newQuestion()">New question</button><button class="btn ghost"
+                  onclick="document.getElementById('answer').value=''">Clear</button></div>
+              <div id="feedback"></div>
+            </div>
+            <p class="note">This prototype uses transparent, rule-based coaching signals (structure, examples, clarity
+              and relevance), not a connected LLM.</p>
+          </div>
+          <div class="grid" style="align-content:start">
+            <div class="card">
+              <h3 style="font-size:16px;margin-bottom:12px">Performance summary</h3>
+              <div class="kpis">
+                <div><b id="kAtt">0</b><span>Answers</span></div>
+                <div><b id="kAvg">–</b><span>Average</span></div>
+                <div><b id="kBest">–</b><span>Best</span></div>
+              </div>
+              <p class="muted sm" id="kNote" style="margin-top:12px"></p>
+            </div>
+            <div class="card">
+              <h3 style="font-size:16px;margin-bottom:12px">Question bank</h3>
+              <div class="qlist" id="qList"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" id="applications">
+        <div class="grid stats" id="appKpis"></div>
+        <div class="card">
+          <div class="sec-head">
+            <div>
+              <h3>Application tracker</h3>
+              <div class="sub">Keep every opportunity and follow-up in one place.</div>
+            </div><button class="btn" onclick="openAddApplication()"><i X-i="plus"></i>Add application</button>
+          </div>
+          <div id="applicationRows"></div>
+          <div id="noApps" class="empty">
+            <div class="eic"><i data-i="clip"></i></div><b>No applications tracked yet</b>Save a role from Opportunities
+            to start your pipeline.<button class="btn small" onclick="navigate('opportunities')">Browse
+              opportunities</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <div id="toasts" aria-live="polite"></div>
+  <div class="modal" id="draftModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>Application draft</h3><button class="icon-btn" aria-label="Close" onclick="closeModal('draftModal')"><i
+            data-i="x"></i></button>
+      </div>
+      <p class="muted sm" style="margin-bottom:14px">Review and edit this draft before using it. CareerPilot will never
+        submit an application for you.</p>
+      <div class="field"><label for="draftText">Email / cover note</label><textarea id="draftText"
+          style="min-height:260px"></textarea></div>
+      <div class="foot"><button class="btn ghost" onclick="closeModal('draftModal')">Cancel</button><button
+          class="btn secondary" onclick="copyDraft()">Copy draft</button><button class="btn"
+          onclick="approveDraft()">Approve &amp; add to tracker</button></div>
+    </div>
+  </div>
+  <div class="modal" id="appModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>Add application</h3><button class="icon-btn" aria-label="Close" onclick="closeModal('appModal')"><i
+            data-i="x"></i></button>
+      </div>
+      <div class="form-grid" style="margin-top:12px">
+        <div class="field"><label for="appRole">Role</label><input id="appRole"
+            placeholder="Software Engineer Intern" /></div>
+        <div class="field"><label for="appCompany">Company</label><input id="appCompany" placeholder="Company name" />
+        </div>
+        <div class="field"><label for="appStatus">Status</label><select id="appStatus">
+            <option>Interested</option>
+            <option>Applied</option>
+            <option>Interview</option>
+            <option>Offer</option>
+            <option>Rejected</option>
+          </select></div>
+        <div class="field"><label for="appNext">Next action</label><input id="appNext"
+            placeholder="Follow up next week" /></div>
+      </div>
+      <div class="foot"><button class="btn" onclick="addApplication()">Save application</button></div>
+    </div>
+  </div>
+    <script src="https://cdn.jsdelivr.net/npm/marked/lib/marked.umd.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/dompurify@3/dist/purify.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

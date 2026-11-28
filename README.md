@@ -5,12 +5,12 @@ CareerPilot is a career preparation app with a personalized skill roadmap, inter
 
 ## Team members
 
-- Suryasarthi Sahoo — USN: 2392608116
-- Avinash Kumar — USN: 2392608010 
-- Suman Shekhar — USN: 2392608113 
-- Aaravdeep Singh Dhillon — USN: 2392608062 
-- Isha Bar — USN: 2392608092
-- Raj Nandani — USN: 2392608009
+- Suryasarthi Sahoo — USN: 2392608116 — [GitHub profile](https://github.com/suryadipesh)
+- Avinash Kumar — USN: 2392608010 — [GitHub profile](https://github.com/avinashgupta5729-prog)
+- Suman Shekhar — USN: 2392608113 — [GitHub profile](https://github.com/shekharsuman4818-cpu)
+- Aaravdeep Singh Dhillon — USN: 2392608062 — [GitHub profile](https://github.com/aaravdeep2008-hue)
+- Isha Bar — USN: 2392608092 - [GitHub profile](https://github.com/ishabar27-ship-it)
+- Raj Nandani — USN: 2392608009 - [GitHub profile](https://github.com/RajNandani122)
 ## Live site
 
 [Open CareerPilot on GitHub Pages](https://suryadipesh.github.io/RAG-A-THON/)

@@ -13,7 +13,7 @@ CareerPilot is a career preparation app with a personalized skill roadmap, inter
 - Raj Nandani — USN: 2392608009 - [GitHub profile](https://github.com/RajNandani122)
 ## Live site
 
-[Open CareerPilot on GitHub Pages](https://suryadipesh.github.io/RAG-A-THON/)
+[Open CareerPilot on GitHub Pages](https://rag-a-thon-qusz.onrender.com/)
 
 The site is hosted on GitHub Pages. AI features also require the online Node.js API server and your Gemini API key configured on that server; GitHub Pages only serves the website files. Keep API keys out of the public website and GitHub repository.
 

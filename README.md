@@ -3,6 +3,14 @@ CareerPilot
 
 CareerPilot is a career preparation app with a personalized skill roadmap, interview practice, job matching, and application tracking. The interface is made with HTML, CSS, and JavaScript. A Node.js/Express backend connects the app to Google Gemini for roadmap generation and interview coaching.
 
+## Team members
+
+- Suryasarthi Sahoo — USN: 2392608116
+- Avinash Kumar — USN: 2392608010 
+- Suman Shekhar — USN: 2392608113 
+- Aaravdeep Singh Dhillon — USN: 2392608062 
+- Isha Bar — USN: 2392608092
+- Raj Nandani — USN: 2392608009
 ## Live site
 
 [Open CareerPilot on GitHub Pages](https://suryadipesh.github.io/RAG-A-THON/)

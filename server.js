@@ -99,9 +99,11 @@ Return only valid JSON in this format:
   }
 });
 
-  app.listen(3000, () => {
-    console.log("CareerPilot running at http://localhost:3000");
-  });
+  const port = process.env.PORT || 3000;
+
+app.listen(port, "0.0.0.0", () => {
+  console.log(`CareerPilot running on port ${port}`);
+});
 }
 
 startServer();
